@@ -1,26 +1,84 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-page: #f6f5f1;
+  --color-surface: #ffffff;
+  --color-text: #1f2421;
+  --color-muted: #5f6863;
+  --color-line: #d9dcd6;
+  --color-accent: #0f6b5c;
+  --font-size-title: 1.75rem;
+  --font-size-card-title: 1.125rem;
+  --font-size-small: 0.875rem;
+  --space-small: 8px;
+  --space-medium: 16px;
+  --space-large: 32px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+h1 {
+  font-size: var(--font-size-title);
+  font-weight: 700;
+}
+
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-medium);
+  padding: var(--space-medium) var(--space-large);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.navLink {
+  color: var(--color-muted);
+}
+
+.activeLink {
+  color: var(--color-accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.pageContent {
+  padding: var(--space-large);
+}
+
+.textLink {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.statRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-medium);
+  margin-top: var(--space-large);
+}
+
+.statBox {
+  min-width: 180px;
+  padding: var(--space-medium);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+}
+
+.statNumber {
+  font-size: var(--font-size-title);
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.productGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-medium);
+  margin-top: var(--space-medium);
 }
