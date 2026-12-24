@@ -50,10 +50,9 @@ export default function NewProductPage() {
 
     return (
         <>
-            <h1>Add Product</h1>
+            <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Add Product</h1>
             <ProductForm key={formKey} initialValues={emptyProduct} onSubmit={createProduct}></ProductForm>
-            <br></br>
-            <Link href="/products" className="textLink">Back to products</Link>
+            <Link href="/products" className="mt-6 inline-block text-sm font-bold text-brand underline underline-offset-4 hover:text-brand-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:text-emerald-300 dark:hover:text-emerald-200">Back to products</Link>
         </>
     )
 }

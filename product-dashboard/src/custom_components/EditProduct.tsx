@@ -8,6 +8,7 @@ import type { Product, ProductFormData, ProductResponse } from "@/types/product"
 import { getErrorMessages } from "@/lib/getErrorMessages"
 import ErrorMessage from "./ErrorMessage"
 import ProductForm from "./ProductForm"
+import SkeletonCard from "./SkeletonCard"
 
 interface EditProductProps {
     id: string
@@ -56,12 +57,12 @@ export default function EditProduct({ id }: EditProductProps) {
     }
 
     if (loading) {
-        return <p>Loading...</p>
+        return <SkeletonCard></SkeletonCard>
     }
 
     return (
         <>
-            <h1>Edit Product</h1>
+            <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Edit Product</h1>
 
             <ErrorMessage messages={errors}></ErrorMessage>
 
@@ -82,8 +83,7 @@ export default function EditProduct({ id }: EditProductProps) {
                 )
             }
 
-            <br></br>
-            <Link href={`/products/${id}`} className="textLink">Back to details</Link>
+            <Link href={`/products/${id}`} className="mt-6 inline-block text-sm font-bold text-brand underline underline-offset-4 hover:text-brand-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:text-emerald-300 dark:hover:text-emerald-200">Back to details</Link>
         </>
     )
 }

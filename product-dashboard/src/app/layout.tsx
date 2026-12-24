@@ -19,16 +19,28 @@ export const metadata: Metadata = {
   description: "A simple dashboard to manage product inventory",
 };
 
+const themeScript = `
+  try {
+    if (localStorage.getItem("theme") === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+  } catch {}
+`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }}></script>
+      </head>
+      <body className="min-h-full flex flex-col bg-stone-100 text-stone-900 dark:scheme-dark dark:bg-stone-950 dark:text-stone-100">
         <MotionProvider>
           <Navbar></Navbar>
-          <main className="pageContent">{children}</main>
+          <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">{children}</main>
         </MotionProvider>
       </body>
     </html>

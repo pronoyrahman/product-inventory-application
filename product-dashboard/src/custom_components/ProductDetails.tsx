@@ -5,9 +5,12 @@ import Link from "next/link"
 import axios from "axios"
 import type { Product, ProductResponse } from "@/types/product"
 import { getErrorMessages } from "@/lib/getErrorMessages"
+import Button from "./Button"
 import ChangeText from "./ChangeText"
 import ErrorMessage from "./ErrorMessage"
 import PriceStockForm from "./PriceStockForm"
+import SkeletonCard from "./SkeletonCard"
+import StatusPill from "./StatusPill"
 import StockBar from "./StockBar"
 
 interface ProductDetailsProps {
@@ -51,37 +54,38 @@ export default function ProductDetails({ id }: ProductDetailsProps) {
     }
 
     if (loading) {
-        return <p>Loading...</p>
+        return <SkeletonCard></SkeletonCard>
     }
 
     return (
         <>
-            {isNotFound && <h1>Product not found</h1>}
+            {isNotFound && <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Product not found</h1>}
 
             <ErrorMessage messages={errors}></ErrorMessage>
 
             {
                 product && (
-                    <div className="detailsGrid">
-                        <div className="detailsBox">
-                            <h1>{product.name}</h1>
-                            <p className="priceLabel">
+                    <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
+                        <div className={`flex flex-col gap-3 wrap-anywhere lg:col-span-2 rounded-md border border-stone-300 bg-white p-5 sm:p-6 dark:border-stone-700 dark:bg-stone-900 ${product.isActive ? "" : "opacity-60"}`}>
+                            <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{product.name}</h1>
+                            <p className="self-start rounded-sm bg-label px-3 py-1 text-2xl font-extrabold tracking-tight text-stone-900 tabular-nums">
                                 <ChangeText text={`$${Number(product.price).toFixed(2)}`}></ChangeText>
                             </p>
-                            <p className={product.isActive ? "status statusActive" : "status"}>
-                                <ChangeText text={product.isActive ? "Active" : "Inactive"}></ChangeText>
-                            </p>
+                            <StatusPill isActive={product.isActive} stock={product.stock}></StatusPill>
                             <p>Stock: <ChangeText text={String(product.stock)}></ChangeText></p>
                             <StockBar stock={product.stock}></StockBar>
-                            <p>Id: {product.id}</p>
-                            <p>Category: {product.category}</p>
-                            <p>Description: {product.description ? product.description : "No description"}</p>
-                            <p>Created at: {new Date(product.createdAt).toLocaleString()}</p>
-                            <p>Updated at: {new Date(product.updatedAt).toLocaleString()}</p>
 
-                            <div className="detailsActions">
-                                <button className="button" type="button" onClick={toggleActive}>Toggle Active</button>
-                                <Link href={`/products/${product.id}/edit`} className="textLink">Edit</Link>
+                            <div className="mt-2 grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
+                                <p><b>Id:</b> {product.id}</p>
+                                <p><b>Category:</b> {product.category}</p>
+                                <p className="sm:col-span-2"><b>Description:</b> {product.description ? product.description : "No description"}</p>
+                                <p><b>Created at:</b> {new Date(product.createdAt).toLocaleString()}</p>
+                                <p><b>Updated at:</b> {new Date(product.updatedAt).toLocaleString()}</p>
+                            </div>
+
+                            <div className="mt-3 flex flex-wrap items-center gap-4">
+                                <Button variant="secondary" onClick={toggleActive}>Toggle Active</Button>
+                                <Link href={`/products/${product.id}/edit`} className="text-sm font-bold text-brand underline underline-offset-4 hover:text-brand-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:text-emerald-300 dark:hover:text-emerald-200">Edit</Link>
                             </div>
                         </div>
 
@@ -94,8 +98,7 @@ export default function ProductDetails({ id }: ProductDetailsProps) {
                 )
             }
 
-            <br></br>
-            <Link href="/products" className="textLink">Back to products</Link>
+            <Link href="/products" className="mt-6 inline-block text-sm font-bold text-brand underline underline-offset-4 hover:text-brand-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:text-emerald-300 dark:hover:text-emerald-200">Back to products</Link>
         </>
     )
 }

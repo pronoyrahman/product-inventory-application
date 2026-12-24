@@ -1,8 +1,8 @@
 import Link from "next/link"
 import type { Product } from "@/types/product"
-import ChangeText from "./ChangeText"
+import Button from "./Button"
+import StatusPill from "./StatusPill"
 import StockBar from "./StockBar"
-import styles from "./ProductCard.module.css"
 
 interface ProductCardProps {
     product: Product,
@@ -12,28 +12,26 @@ interface ProductCardProps {
 
 export default function ProductCard({ product, onToggle, onDelete }: ProductCardProps) {
     return (
-        <div className={styles.card}>
-            <h2 className={styles.title}>{product.name}</h2>
-            <p className={styles.muted}>{product.category}</p>
+        <div className={`flex w-full flex-col gap-3 rounded-md border border-stone-300 bg-white p-5 shadow-sm transition-opacity dark:border-stone-700 dark:bg-stone-900 ${product.isActive ? "" : "opacity-60"}`}>
+            <h2 className="text-lg font-bold wrap-anywhere">{product.name}</h2>
+            <p className="text-sm text-stone-600 dark:text-stone-300">{product.category}</p>
 
-            <p className="priceLabel">${Number(product.price).toFixed(2)}</p>
+            <p className="self-start rounded-sm bg-label px-3 py-1 text-2xl font-extrabold tracking-tight text-stone-900 tabular-nums">${Number(product.price).toFixed(2)}</p>
 
-            <p>Stock: {product.stock}</p>
+            <p className="text-sm">Stock: {product.stock}</p>
             <StockBar stock={product.stock}></StockBar>
 
-            <p className={styles.muted}>{product.description ? product.description : "No description"}</p>
+            <p className="text-sm text-stone-600 wrap-anywhere dark:text-stone-300">{product.description ? product.description : "No description"}</p>
 
-            <p className={product.isActive ? "status statusActive" : "status"}>
-                <ChangeText text={product.isActive ? "Active" : "Inactive"}></ChangeText>
-            </p>
+            <StatusPill isActive={product.isActive} stock={product.stock}></StatusPill>
 
-            <Link href={`/products/${product.id}`} className={styles.link}>View details</Link>
+            <Link href={`/products/${product.id}`} className="mt-auto self-start text-sm font-bold text-brand underline underline-offset-4 hover:text-brand-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:text-emerald-300 dark:hover:text-emerald-200">View details</Link>
 
             {
                 onToggle && onDelete && (
-                    <div className={styles.actions}>
-                        <button className="button" type="button" onClick={() => onToggle(product.id)}>Toggle Active</button>
-                        <button className="button dangerButton" type="button" onClick={() => onDelete(product.id)}>Delete</button>
+                    <div className="flex flex-wrap gap-2 border-t border-dashed border-stone-300 pt-3 dark:border-stone-700">
+                        <Button variant="secondary" onClick={() => onToggle(product.id)}>Toggle Active</Button>
+                        <Button variant="danger" onClick={() => onDelete(product.id)}>Delete</Button>
                     </div>
                 )
             }

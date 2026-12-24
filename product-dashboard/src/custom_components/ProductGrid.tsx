@@ -12,14 +12,14 @@ interface ProductGridProps {
 
 export default function ProductGrid({ products, onToggle, onDelete }: ProductGridProps) {
     return (
-        <div className="productGrid">
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
             <AnimatePresence mode="popLayout">
                 {
                     products.map((p, index) => (
                         <motion.div
                             key={p.id}
                             layout
-                            className="productSlot"
+                            className="flex min-w-0"
                             initial={{ opacity: 0, scale: 0.96 }}
                             animate={{ opacity: 1, scale: 1 }}
                             exit={{ opacity: 0, scale: 0.85, transition: { duration: 0.2 } }}

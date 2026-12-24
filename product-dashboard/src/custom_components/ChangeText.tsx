@@ -11,7 +11,7 @@ export default function ChangeText({ text }: ChangeTextProps) {
         <AnimatePresence mode="wait" initial={false}>
             <motion.span
                 key={text}
-                className="changeText"
+                className="inline-block"
                 initial={{ opacity: 0, y: -8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 8 }}
