@@ -10,6 +10,7 @@ import ThemeToggle from "./ThemeToggle"
 const links = [
     { href: "/", text: "Home" },
     { href: "/products", text: "Products" },
+    { href: "/rendering", text: "Rendering" },
     { href: "/about", text: "About" },
     { href: "/help", text: "Help" },
 ]

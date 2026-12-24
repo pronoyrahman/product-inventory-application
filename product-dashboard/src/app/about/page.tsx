@@ -7,8 +7,8 @@ export default function About() {
                 It is built with Next.js, TypeScript and Tailwind CSS.
             </p>
             <div className="mt-6 max-w-2xl rounded-md border border-stone-300 bg-white p-5 sm:p-6 dark:border-stone-700 dark:bg-stone-900">
-                <p>Name: YOUR NAME</p>
-                <p className="mt-1">ID: YOUR ID</p>
+                <p>Name: Pronoy Rahman </p>
+                <p className="mt-1">ID: 24-56088-1</p>
             </div>
         </>
     )
