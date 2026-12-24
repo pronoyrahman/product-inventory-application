@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { motion } from "motion/react"
 
 const links = [
     { href: "/", text: "Home" },
@@ -23,13 +24,24 @@ export default function Navbar() {
 
     return (
         <nav className="navbar">
-            {
-                links.map((link) => (
-                    <Link key={link.href} href={link.href} className={isCurrentPage(link.href) ? "activeLink" : "navLink"}>
-                        {link.text}
-                    </Link>
-                ))
-            }
+            <div className="navInner">
+                {
+                    links.map((link) => (
+                        <Link key={link.href} href={link.href} className={isCurrentPage(link.href) ? "navLink activeLink" : "navLink"}>
+                            {
+                                isCurrentPage(link.href) && (
+                                    <motion.span
+                                        layoutId="activeLabel"
+                                        className="activeLabel"
+                                        transition={{ type: "spring", stiffness: 400, damping: 34 }}
+                                    ></motion.span>
+                                )
+                            }
+                            <span className="navText">{link.text}</span>
+                        </Link>
+                    ))
+                }
+            </div>
         </nav>
     )
 }
